@@ -2,6 +2,8 @@
 
 Companion repository for the paper *Improving de Caen's bound for Turán systems via Poisson insertion* by Jae Oh Woo.
 
+**Paper:** arXiv link coming soon <!-- TODO: replace with https://arxiv.org/abs/XXXX.XXXXX -->
+
 It contains two independent checks of the paper:
 
 | Folder | What it checks |
@@ -41,7 +43,16 @@ lake build
 
 ## Citation
 
-If you use this code, please cite the paper (citation to be added once the arXiv identifier is available).
+If you use this code, please cite the paper:
+
+```bibtex
+@misc{woo2026turan,
+  author = {Jae Oh Woo},
+  title  = {Improving de Caen's bound for Tur\'an systems via Poisson insertion},
+  year   = {2026},
+  note   = {arXiv preprint, identifier to be added}
+}
+```
 
 ## License
 
