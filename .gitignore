@@ -1,0 +1,12 @@
+# Publish only the Lean formalization and the certificate programs.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/lean/
+!/certificates/
+
+# Lean build output and fetched dependencies
+/lean/.lake/
+.DS_Store
+__pycache__/

@@ -1,0 +1,30 @@
+name = "turan-poisson-insertion"
+defaultTargets = ["Papers_turan_poisson_insertion"]
+platformIndependent = true
+enableArtifactCache = true
+restoreAllArtifacts = true
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+warn.sorry = true
+warningAsError = true
+weak.linter.flexible = true
+weak.linter.mathlibStandardSet = true
+weak.linter.sorryStatement = true
+weak.linter.structurePropField = true
+weak.linter.style.header = false
+weak.linter.style.longFile = 1500
+weak.linter.style.longFileDefValue = 1500
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "c28811be418dce558b225fd513bc3756df808472"
+
+[[lean_lib]]
+name = "Papers_turan_poisson_insertion"
+roots = []
+globs = ["Papers.turan_poisson_insertion.+"]
