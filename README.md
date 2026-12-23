@@ -9,7 +9,7 @@ It contains two independent checks of the paper:
 | Folder | What it checks |
 |---|---|
 | [`certificates/`](certificates/) | Exact rational-arithmetic programs behind the computational steps, including the certified triple-system bound `t_*(3) ≥ 12500/35907 ≈ 0.34812`. |
-| [`lean/`](lean/) | A Lean 4 formalization of Section 3 and of the general-`r` main theorem (Theorem 1.1, finite form). No `sorry`; only the standard axioms. |
+| [`lean/`](lean/) | A Lean 4 formalization of Sections 2–8: the general-`r` main theorem and the triple constant `12500/35907` (Theorem 1.1, finite form, with the certificate rechecked by the Lean kernel), and the conditional results of Section 8. No `sorry`; only the standard axioms. |
 
 ## Certificates
 
@@ -39,7 +39,12 @@ lake exe cache get   # optional: download prebuilt Mathlib
 lake build
 ```
 
-[`lean/README.md`](lean/README.md) maps each result of the paper to its Lean statement. The main entry points are `Main.lean: main_theorem` and `Final.lean: theorem_1_1_finite`. Sections 5 to 8 of the paper (the triple-system constant and its certificate, and the conditional results) and the limit `n → ∞` are not formalized; the triple-system constant is checked by `certificates/star_cert.py` instead.
+[`lean/README.md`](lean/README.md) maps each result of the paper to its Lean statement. The main entry points are
+`Final.lean: theorem_1_1_finite` (every `r`), `MergeFinal.lean: theorem_1_1_finite_triples_full` and
+`triple_constant_full` (triples, `ε₃ = 0.04248`), `theorem_8_1_full`, and `S8Dilute.lean: cor_8_5_tendsto`,
+`cor_8_5_liminf`. A full build from a prebuilt Mathlib takes a few minutes, most of it the kernel evaluation of the
+Section 7 certificate (`S7Kernel*.lean`). Not formalized: the unused bound (6.3), Example 8.4, the remark on
+thinning to a linear system, Proposition 9.2, Corollary 9.3, and the limit `n → ∞`.
 
 ## Citation
 

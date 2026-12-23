@@ -88,5 +88,57 @@ Formalization choices:
 `(a+1)`-set contains an edge satisfies
 `|H| ≥ n^r/r! · (ℓ!/((1 - ε_r) a^ℓ) - 1 + (n)_r/n^r)`, `ε_r = ((4r)^{-6})^ℓ/(8 ℓ!)`.
 
-Not formalized: Sections 5–8 (the triple constant 12500/35907, its rational certificate, and
-the conditional results), and the passage from the finite statement to the limit `t(a+1,r)`.
+## Sections 5–8: the constant for triples and the conditional results (`ℓ = 2`)
+
+All of Sections 5–8 are formalized, with the cross-section inputs discharged in `Merge*.lean`.
+The final statements, in namespace `Papers.turan_poisson_insertion.Merge`, are:
+
+* `triple_constant_full`: every regular triple pattern satisfies `2/(1-0.04248) ≤ A² p`,
+  i.e. `A²p/6 ≥ 12500/35907` (`triple_constant_full'`).
+* `theorem_1_1_finite_triples_full`: for `2 ≤ a`, `0 < n`, a 3-uniform `H` on `Fin n` in which
+  every `(a+1)`-set contains an edge satisfies
+  `|H| ≥ n³/3! · (2/((1-0.04248) a²) - 1 + (n)_3/n³)`.
+* `theorem_8_1_full`: Theorem 8.1 (`Λ ≤ 10⁻⁴` or `E* exp(-½e^{-1/8}k) ≤ 0.694` gives `A²p/6 > 0.4`).
+* `S8.cor_8_5_tendsto`, `S8.cor_8_5_liminf`: Corollary 8.5 (dilute limit `w → w_t` for
+  `0 < t < √e`, uniqueness of `w_t`, and `liminf A²p/6 ≥ 1/(6(1-e^{-1/2})) > 0.4235`).
+
+| Paper | Lean |
+|---|---|
+| Lemma 5.1 (Harris, conditioning) | `S5Harris.lean: harris`, `harris_cond` |
+| Lemma 5.2 (1)–(3), `w ≥ w₀`, products | `S5Triple.lean: void_one`, `void_two`, `void_three`, `w_ge_w0`, `void_prod` |
+| (5.1) `Z_ab ≤ e^{-t w₀ k}` | `Zab_le` |
+| (5.2) initial estimate | `initial_estimate`, `initial_estimate_0281` |
+| ψ, λ_d, (5.3), (5.4), Lemma 5.3, Ξ bounds | `S5Psi.lean: psi2_le`, `first_moment`, `lam_third`, `lemma_5_3`, `Xi_le` |
+| Lemma 5.4 (5.5), κ = 46/5 | `S5Match.lean: lemma_5_4` (marks replaced by Poisson splitting, `S5Split.lean`; stopping rule `S5Pivot.lean`) |
+| §6 opening: V_res decomposition, Cauchy–Schwarz | `S6Resid.lean: vres_isLeast_affine`, `vres_decomp`, `vres_quadratic`, `vres_ge_cs` |
+| Lemma 6.1 (6.1), `E S = E[NS] = 0` | `S6Adjoint.lean: adjoint_identity`, `expect_Sstat`, `expect_len_Sstat` |
+| Lemma 6.1 (6.2) | `S6Norm.lean: norm_bound` |
+| (6.4) for every link graph | `S6Graph.lean: pointwise_graph`, `S6Bridge.lean: pointwise_count` |
+| Corollary 6.2 | `S6Trade.lean: trade`; F′ event bound `MergeEv.lean: ev_bound` |
+| tangent inequality (7.1), Lemma 7.1 | `S7Palm.lean: tangent_ineq`, `S7Assembled.lean: lemma_7_1` |
+| §7.2 reduction and case analysis | `S7Final.lean: reduction_7_2`, `S7Score.lean: score_gt` |
+| §7.3 / App. A.1 certificate | checker `S7Cert.lean`, soundness `S7CertSound.lean`, `S7Cases.lean`, kernel evaluation `S7KernelA/I/J.lean` (`decide +kernel`) |
+| Theorem 8.1, second condition | `S8Second.lean` |
+| Lemma 8.2, path process, Lemma 8.3 (as used), (8.Qcoin), (8.two) | `S8Lemma82.lean: lemma_8_2`, `S8Avg.lean`, `S8Closed.lean`, `S8Qcoin.lean: Ex_Bnd_le`, `S8Two.lean: eq_two`, `Ex_Ep_iter` |
+| Theorem 8.1, first condition (numerics of `coupling_cert.py`) | `S8First.lean: thm_8_1_first` |
+| Corollary 8.5 | `S8Dilute.lean` |
+| agreement of the separately defined objects | `MergeBridge.lean` |
+
+Formalization choices in Sections 5–8:
+
+* The product Poisson law of Lemmas 5.1–5.2 is the truncated product law on the box `{0,1,2}^X`,
+  which contains all feasible triple lists; conditioning on feasibility gives exactly the Gibbs
+  law. Harris's inequality is derived from Mathlib's `fkg`.
+* The uniform marks of Lemma 5.4 are replaced by splitting each Poisson count into a prefix of
+  mean `u·zx` and a rest of mean `(1-u)·zx`; the moments `E u* = 4/5`, `E u*² = 2/3` appear
+  through the derivative in `u`.
+* In Lemma 7.1 the integrals `I_i, J_i` run over `[s, T]` for a finite `T ≥ t_η`; the
+  certificate uses `T = 5/2`, so the tail bound of App. A.1 is not needed. The certified rational
+  data are rounded in the safe direction (`I̲` down, `J̄` up, to 10⁻¹⁵) and each rounding is checked
+  in the kernel. The kernel evaluation takes a few minutes. `tools_s7/` holds the Python scripts
+  that generated the literal data; they are not trusted, since every datum is rechecked in Lean.
+* Lemma 8.3 is used through the bounds the proof needs (Hilbert–Schmidt norms, Cauchy–Schwarz,
+  contraction), and the path process is encoded by averaging operators to finite depth.
+* Not formalized: (6.3), which the paper does not use; Example 8.4 and the remark on thinning to a
+  linear system; Proposition 9.2, Corollary 9.3, and the passage from the finite statements to the
+  limit `t(a+1,r)`.
