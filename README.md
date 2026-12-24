@@ -2,7 +2,7 @@
 
 Companion repository for the paper *Improving de Caen's bound for Turán systems via Poisson insertion* by Jae Oh Woo.
 
-**Paper:** arXiv link coming soon <!-- TODO: replace with https://arxiv.org/abs/XXXX.XXXXX -->
+**Paper:** [arXiv:2612.38780](https://arxiv.org/abs/2612.38780)
 
 It contains two independent checks of the paper:
 
@@ -52,10 +52,14 @@ If you use this code, please cite the paper:
 
 ```bibtex
 @misc{woo2026turan,
-  author = {Jae Oh Woo},
-  title  = {Improving de Caen's bound for Tur\'an systems via Poisson insertion},
-  year   = {2026},
-  note   = {arXiv preprint, identifier to be added}
+  author        = {Jae Oh Woo},
+  title         = {Improving de Caen's Bound for Tur\'an Systems via Poisson Insertion},
+  year          = {2026},
+  eprint        = {2612.38780},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.CO},
+  doi           = {10.48550/arXiv.2612.38780},
+  url           = {https://arxiv.org/abs/2612.38780}
 }
 ```
 
