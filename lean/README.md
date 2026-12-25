@@ -81,16 +81,22 @@ Formalization choices:
 | Paper | Lean |
 |---|---|
 | Lemma 2.1, regularity (minimize `p` on the simplex, Lagrange, restrict to the support) | `Reduction.lean: reduction_regular` |
-| Corollary 9.1 from the main inequality (pattern of a hypergraph, `A ≤ a`, `p = (r! e + n^r - (n)_r)/n^r`) | `Finite.lean: corollary_9_1` |
+| Corollary 10.1 from the main inequality (pattern of a hypergraph, `A ≤ a`, `p = (r! e + n^r - (n)_r)/n^r`) | `Finite.lean: corollary_9_1` |
 | **Theorem 1.1 in finite form** for every `r ≥ 3` | `Final.lean: theorem_1_1_finite` |
 
 `theorem_1_1_finite`: for `2 ≤ ℓ ≤ a`, `0 < n`, an `(ℓ+1)`-uniform `H` on `Fin n` in which every
 `(a+1)`-set contains an edge satisfies
 `|H| ≥ n^r/r! · (ℓ!/((1 - ε_r) a^ℓ) - 1 + (n)_r/n^r)`, `ε_r = ((4r)^{-6})^ℓ/(8 ℓ!)`.
 
-## Sections 5–8: the constant for triples and the conditional results (`ℓ = 2`)
+## Sections 5–7 and 9: the constant for triples and the conditional results (`ℓ = 2`)
 
-All of Sections 5–8 are formalized, with the cross-section inputs discharged in `Merge*.lean`.
+Section numbers refer to the full version of the paper on arXiv. In the 30-page journal version, Section 7 is condensed into Proposition 7.1, which combines Lemma 7.1, §7.2 and §7.3 below; all other numbers agree. The Lean file prefixes `S5`–`S8` and the names `thm_8_1`,
+`cor_8_5_*` follow an earlier numbering in which the conditional results formed Section 8; they now form
+Section 9. Section 8 of the paper (thinned matchings, stars and wedges, `ε₃ = 3/40`), Theorem 9.7 (the
+capped moment `Λ₂`) and Theorem 9.9 (the rate up to the critical activity) are not formalized; they are certified by `certificates/palm_036_certificate.cpp`,
+`certificates/palm_036_checks.py` and `certificates/palm_local_checks.py`.
+
+All of Sections 5–7 and 9 are formalized, with the cross-section inputs discharged in `Merge*.lean`.
 The final statements, in namespace `Papers.turan_poisson_insertion.Merge`, are:
 
 * `triple_constant_full`: every regular triple pattern satisfies `2/(1-0.04248) ≤ A² p`,
@@ -98,8 +104,8 @@ The final statements, in namespace `Papers.turan_poisson_insertion.Merge`, are:
 * `theorem_1_1_finite_triples_full`: for `2 ≤ a`, `0 < n`, a 3-uniform `H` on `Fin n` in which
   every `(a+1)`-set contains an edge satisfies
   `|H| ≥ n³/3! · (2/((1-0.04248) a²) - 1 + (n)_3/n³)`.
-* `theorem_8_1_full`: Theorem 8.1 (`Λ ≤ 10⁻⁴` or `E* exp(-½e^{-1/8}k) ≤ 0.694` gives `A²p/6 > 0.4`).
-* `S8.cor_8_5_tendsto`, `S8.cor_8_5_liminf`: Corollary 8.5 (dilute limit `w → w_t` for
+* `theorem_8_1_full`: Theorem 9.1 (`Λ ≤ 10⁻⁴` or `E* exp(-½e^{-1/8}k) ≤ 0.694` gives `A²p/6 > 0.4`).
+* `S8.cor_8_5_tendsto`, `S8.cor_8_5_liminf`: Corollary 9.5 (dilute limit `w → w_t` for
   `0 < t < √e`, uniqueness of `w_t`, and `liminf A²p/6 ≥ 1/(6(1-e^{-1/2})) > 0.4235`).
 
 | Paper | Lean |
@@ -117,14 +123,14 @@ The final statements, in namespace `Papers.turan_poisson_insertion.Merge`, are:
 | Corollary 6.2 | `S6Trade.lean: trade`; F′ event bound `MergeEv.lean: ev_bound` |
 | tangent inequality (7.1), Lemma 7.1 | `S7Palm.lean: tangent_ineq`, `S7Assembled.lean: lemma_7_1` |
 | §7.2 reduction and case analysis | `S7Final.lean: reduction_7_2`, `S7Score.lean: score_gt` |
-| §7.3 / App. A.1 certificate | checker `S7Cert.lean`, soundness `S7CertSound.lean`, `S7Cases.lean`, kernel evaluation `S7KernelA/I/J.lean` (`decide +kernel`) |
-| Theorem 8.1, second condition | `S8Second.lean` |
-| Lemma 8.2, path process, Lemma 8.3 (as used), (8.Qcoin), (8.two) | `S8Lemma82.lean: lemma_8_2`, `S8Avg.lean`, `S8Closed.lean`, `S8Qcoin.lean: Ex_Bnd_le`, `S8Two.lean: eq_two`, `Ex_Ep_iter` |
-| Theorem 8.1, first condition (numerics of `coupling_cert.py`) | `S8First.lean: thm_8_1_first` |
-| Corollary 8.5 | `S8Dilute.lean` |
+| §7.3 / App. A.1 certificate (`star_cert.py`) | checker `S7Cert.lean`, soundness `S7CertSound.lean`, `S7Cases.lean`, kernel evaluation `S7KernelA/I/J.lean` (`decide +kernel`) |
+| Theorem 9.1, second condition | `S8Second.lean` |
+| Lemma 9.2, path process, Lemma 9.3 (as used), (9.1), (9.2) | `S8Lemma82.lean: lemma_8_2`, `S8Avg.lean`, `S8Closed.lean`, `S8Qcoin.lean: Ex_Bnd_le`, `S8Two.lean: eq_two`, `Ex_Ep_iter` |
+| Theorem 9.1, first condition (numerics of `coupling_cert.py`) | `S8First.lean: thm_8_1_first` |
+| Corollary 9.5 | `S8Dilute.lean` |
 | agreement of the separately defined objects | `MergeBridge.lean` |
 
-Formalization choices in Sections 5–8:
+Formalization choices in Sections 5–7 and 9:
 
 * The product Poisson law of Lemmas 5.1–5.2 is the truncated product law on the box `{0,1,2}^X`,
   which contains all feasible triple lists; conditioning on feasibility gives exactly the Gibbs
@@ -132,13 +138,13 @@ Formalization choices in Sections 5–8:
 * The uniform marks of Lemma 5.4 are replaced by splitting each Poisson count into a prefix of
   mean `u·zx` and a rest of mean `(1-u)·zx`; the moments `E u* = 4/5`, `E u*² = 2/3` appear
   through the derivative in `u`.
-* In Lemma 7.1 the integrals `I_i, J_i` run over `[s, T]` for a finite `T ≥ t_η`; the
-  certificate uses `T = 5/2`, so the tail bound of App. A.1 is not needed. The certified rational
+* In the assembled lower bound (`lemma_7_1`) the integrals `I_i, J_i` run over `[s, T]` for a finite
+  `T ≥ t_η`; the certificate uses `T = 5/2`, so no tail bound beyond `5/2` is needed. The certified rational
   data are rounded in the safe direction (`I̲` down, `J̄` up, to 10⁻¹⁵) and each rounding is checked
   in the kernel. The kernel evaluation takes a few minutes. `tools_s7/` holds the Python scripts
   that generated the literal data; they are not trusted, since every datum is rechecked in Lean.
-* Lemma 8.3 is used through the bounds the proof needs (Hilbert–Schmidt norms, Cauchy–Schwarz,
+* Lemma 9.3 is used through the bounds the proof needs (Hilbert–Schmidt norms, Cauchy–Schwarz,
   contraction), and the path process is encoded by averaging operators to finite depth.
-* Not formalized: (6.3), which the paper does not use; Example 8.4 and the remark on thinning to a
-  linear system; Proposition 9.2, Corollary 9.3, and the passage from the finite statements to the
+* Not formalized: (6.3), which the paper does not use; Example 9.4 and the remark on thinning to a
+  linear system; Proposition 10.2, Corollary 10.3, and the passage from the finite statements to the
   limit `t(a+1,r)`.

@@ -8,8 +8,8 @@ It contains two independent checks of the paper:
 
 | Folder | What it checks |
 |---|---|
-| [`certificates/`](certificates/) | Exact rational-arithmetic programs behind the computational steps, including the certified triple-system bound `t_*(3) ≥ 12500/35907 ≈ 0.34812`. |
-| [`lean/`](lean/) | A Lean 4 formalization of Sections 2–8: the general-`r` main theorem and the triple constant `12500/35907` (Theorem 1.1, finite form, with the certificate rechecked by the Lean kernel), and the conditional results of Section 8. No `sorry`; only the standard axioms. |
+| [`certificates/`](certificates/) | Exact rational-arithmetic programs behind the computational steps, including the certified triple-system bounds `t_*(3) ≥ 12500/35907 ≈ 0.34812` (Section 7) and `t_*(3) ≥ 40/111 ≈ 0.36036` (Section 8). |
+| [`lean/`](lean/) | A Lean 4 formalization of Sections 2–7 and 9: the general-`r` main theorem and the triple constant `12500/35907` (Theorem 1.1, finite form, with the Section 7 certificate rechecked by the Lean kernel), and the conditional results of Section 9 (Theorem 9.1, Corollary 9.5). No `sorry`; only the standard axioms. Section 8 (`40/111`), Theorem 9.7 and Theorem 9.9 are not formalized. |
 
 ## Certificates
 
@@ -20,12 +20,23 @@ cd certificates
 for f in *.py; do python3 "$f"; done
 ```
 
+The sharper triple constant `t_*(3) ≥ 40/111 ≈ 0.36036` (Section 8 of the paper) is certified by an integer interval computation in C++17 with 128-bit integers (about 35 seconds; keep assertions enabled):
+
+```bash
+c++ -std=c++17 -O3 -fsanitize=undefined -fno-sanitize-recover=all palm_036_certificate.cpp -o palm_check && ./palm_check
+```
+
+This computation and Section 8 are not part of the Lean formalization, which covers the constant `12500/35907`.
+
 | Program | Expected last line |
 |---|---|
 | `star_cert.py` | `bound 12500/35907 0.3481215361907149` |
 | `coupling_cert.py` | `alpha lower, rho upper, error upper, w lower, bound lower: ...` |
 | `scale_test.py` | `All scale inequalities passed for 3 <= r <= 100.` |
 | `audit.py`, `cavity_test.py`, `graph_test.py`, `star_test.py` | finite exhaustive checks; each prints its case counts |
+| `palm_local_checks.py` | `PASS combined local inequalities on all 32768 six-position graphs` |
+| `palm_036_checks.py` | `PASS dilute matching lower sum ... > 1/9` (after `PASS 32768 six-position link graphs, all local weight boxes`) |
+| `palm_036_certificate.cpp` | `PASS 2512488 leaves. Minimum leaf bound 225000000152 / 3000000000000.` |
 
 Each program finishes in a few seconds on a laptop. The same files are the ancillary files (`anc/`) of the arXiv submission.
 
@@ -43,8 +54,9 @@ lake build
 `Final.lean: theorem_1_1_finite` (every `r`), `MergeFinal.lean: theorem_1_1_finite_triples_full` and
 `triple_constant_full` (triples, `ε₃ = 0.04248`), `theorem_8_1_full`, and `S8Dilute.lean: cor_8_5_tendsto`,
 `cor_8_5_liminf`. A full build from a prebuilt Mathlib takes a few minutes, most of it the kernel evaluation of the
-Section 7 certificate (`S7Kernel*.lean`). Not formalized: the unused bound (6.3), Example 8.4, the remark on
-thinning to a linear system, Proposition 9.2, Corollary 9.3, and the limit `n → ∞`.
+Section 7 certificate (`S7Kernel*.lean`). Not formalized: Section 8 (the constant `40/111`), Theorems 9.7 and 9.9 and the examples of Section 9, the unused bound
+(6.3), the remark on thinning to a linear system, Proposition 10.2, Corollary 10.3, and the limit `n → ∞`. The Lean
+names `theorem_8_1_full` and `cor_8_5_*` refer to Theorem 9.1 and Corollary 9.5 of the current paper.
 
 ## Citation
 
